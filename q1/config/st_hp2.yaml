@@ -1,0 +1,45 @@
+dataset_params:
+  root_dir: dataset
+  num_classes: 2
+
+model_params:
+  im_channels: 3
+  min_im_size: 600
+  max_im_size: 1000
+
+train_params:
+  task_name: 'st_axisaligned_hp2'
+  seed: 2222
+  num_epochs: 20
+  lr: 0.0005              # slower start — contrasts clearly with HP1
+  weight_decay: 0.0001
+  momentum: 0.9
+  lr_milestones: [20, 27]
+  lr_gamma: 0.1
+  batch_size: 4
+  num_workers: 0
+  ckpt_name: 'faster_rcnn_st_hp2.pth'
+  vis_num_val_images: 5
+  save_gif: true
+  use_obb: false
+
+  # RPN hyperparams (set 2 — softer IoU thresholds, smaller anchor batch
+  # → more flexible proposals, easier for small text)
+  rpn_fg_iou_thresh: 0.5
+  rpn_bg_iou_thresh: 0.2
+  rpn_batch_size_per_image: 128
+  rpn_positive_fraction: 0.5
+  rpn_pre_nms_top_n_train: 2000
+  rpn_post_nms_top_n_train: 2000
+  rpn_pre_nms_top_n_test: 1000
+  rpn_post_nms_top_n_test: 1000
+  rpn_nms_thresh: 0.7
+
+  # ROI — higher score threshold than HP1 to compare effect on P/R
+  box_score_thresh: 0.20
+  box_nms_thresh: 0.4
+  box_detections_per_img: 100
+  box_fg_iou_thresh: 0.5
+  box_bg_iou_thresh: 0.4
+  box_batch_size_per_image: 256
+  box_positive_fraction: 0.25

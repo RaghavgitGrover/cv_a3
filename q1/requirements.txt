@@ -1,0 +1,11 @@
+torch>=1.13.0
+torchvision>=0.14.0
+numpy
+opencv-python
+Pillow
+pyyaml
+tqdm
+matplotlib
+imageio
+imageio-ffmpeg
+shapely

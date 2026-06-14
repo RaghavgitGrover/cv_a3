@@ -1,0 +1,47 @@
+dataset_params:
+  root_dir: dataset   # relative path from q1/ OR absolute path
+  num_classes: 2      # background + text
+
+model_params:
+  im_channels: 3
+  min_im_size: 600
+  max_im_size: 1000
+
+train_params:
+  task_name: 'st_axisaligned_hp1'
+  seed: 1111
+  num_epochs: 20
+  lr: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9
+  lr_milestones: [12, 17]   # decay at 60% and 85% of training
+  lr_gamma: 0.1
+  batch_size: 4
+  num_workers: 0              # keep 0 to avoid duplicate stdout on Kaggle
+  ckpt_name: 'faster_rcnn_st.pth'
+  # Visualization settings
+  vis_num_val_images: 5       # 5 fixed val images for GIF frames
+  save_gif: true
+
+  # OBB settings (keep false for axis-aligned baseline)
+  use_obb: false
+
+  # RPN hyperparams — text-detection tuned
+  rpn_fg_iou_thresh: 0.5    # 0.7 was too strict; text anchors need 0.5 (per EAST/DBNet)
+  rpn_bg_iou_thresh: 0.2    # widen the ignore zone
+  rpn_batch_size_per_image: 256
+  rpn_positive_fraction: 0.5
+  rpn_pre_nms_top_n_train: 2000
+  rpn_post_nms_top_n_train: 2000
+  rpn_pre_nms_top_n_test: 1000
+  rpn_post_nms_top_n_test: 1000
+  rpn_nms_thresh: 0.7
+
+  # ROI hyperparams
+  box_score_thresh: 0.15
+  box_nms_thresh: 0.35        # slightly lower NMS helps keep nearby text separate
+  box_detections_per_img: 200 # text-dense images need more
+  box_fg_iou_thresh: 0.5
+  box_bg_iou_thresh: 0.4
+  box_batch_size_per_image: 512
+  box_positive_fraction: 0.25
